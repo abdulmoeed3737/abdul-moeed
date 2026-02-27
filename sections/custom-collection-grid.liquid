@@ -203,7 +203,8 @@
 
     document.querySelectorAll('.{{ section.id }}-variant-selector select').forEach((option) => {
         option.addEventListener("change", () => {
-            console.log(option.value);
+            const atcButton = option.closest("input[name="id"]");
+            atcButton.value = option.value;
         })
     })
 </script>
