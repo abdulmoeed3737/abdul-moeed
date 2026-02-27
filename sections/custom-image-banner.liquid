@@ -1,0 +1,298 @@
+{% comment %} CSS for this section {% endcomment %}
+<style>
+    #shopify-section-{{ section.id }} {
+    }
+
+    .{{ section.id }} {
+    }
+
+    .{{ section.id }}-top-container-wrapper {
+        background: #F5F5F5;
+    }
+
+    .{{ section.id }}-top-container {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 50.78px;
+        max-width: 1440px;
+        margin: 0 auto;
+    }
+
+    .{{ section.id }}-logo img {
+        max-width: 151.4px;
+        height: 19px;
+        object-fit: contain;
+    }
+
+    .{{ section.id }}-heading span {
+        font-family: Jost;
+        font-weight: 400;
+        font-size: 16px;
+        line-height: 13.42px;
+        letter-spacing: 0px;
+        text-align: center;
+        color: #000000;
+    }
+
+    .{{ section.id }}-button {
+        background: #FFF544;
+        cursor: pointer;
+        padding-top: 11.67px;
+        padding-bottom: 11.67px;
+        width: 207px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+    }
+
+    .{{ section.id }}-button:after {
+        width: 100%;
+        height: 100%;
+        content: '';
+        background: black;
+        width: 100%;
+        max-width: 0;
+        transition: 0.3s ease all;
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: 0;
+    }
+
+    .{{ section.id }}-button:hover:after {
+        max-width: 100%;
+    }
+
+    .{{ section.id }}-button-text {
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        font-family: Jost;
+        font-weight: 400;
+        font-size: 16px;
+        line-height: 20.48px;
+        letter-spacing: 0px;
+        text-align: center;
+        text-transform: uppercase;
+        color: #000000;
+        z-index: 1;
+        transition: all 0.3s ease;
+    }
+
+    .{{ section.id }}-button:hover .{{ section.id }}-button-text {
+        color: white;
+    }
+
+    .{{ section.id }}-button:hover .{{ section.id }}-button-icon {
+        z-index: 1;
+    }
+
+    .{{ section.id }}-button .{{ section.id }}-button-icon svg path {
+        transition: 0.3s ease all;
+    }
+
+    .{{ section.id }}-button:hover .{{ section.id }}-button-icon svg path {
+        fill: white;
+    }
+
+    /* Main Container CSS */
+    .{{ section.id }}-main-container-wrapper {
+        background: white;
+    }
+
+    .{{ section.id }}-main-container {
+        height: 100%;
+        width: 100%;
+        background-image: url('{{ section.settings.desktop-bg |  image_url: width: 2000 }}');
+        background-repeat: no-repeat;
+        background-size: contain;
+        background-position: top center;
+        aspect-ratio: 1.846;
+        max-width: 1440px;
+        margin: 0 auto;
+    }
+
+    .{{ section.id }}-main-text-container {
+        display: flex;
+        height: 100%;
+        width: 100%;
+        align-items: flex-start;
+        justify-content: flex-end;
+        flex-direction:column;
+        gap: 50px;
+        padding-left: 67px;
+        padding-bottom: 51px;
+    }
+
+    .{{ section.id }}-main-text-heading {
+        font-weight: 500;
+        font-size: 70px;
+        line-height: 100%;
+        letter-spacing: 0px;
+        color: #000;
+    }
+
+    .{{ section.id }}-main-text-subheading {
+        max-width: 483px;
+        font-weight: 400;
+        font-size: 20px;
+        line-height: 140%;
+        letter-spacing: 0px;
+        color: #000;
+    }
+
+    .{{ section.id }}-bottom-container {
+        text-align: center;
+        padding: 10px;
+        background: #F5F5F5;
+    }
+
+    .{{ section.id }}-bottom-container span {
+        color: #000;
+        font-family: Jost;
+        font-weight: 400;
+        font-size: 16px;
+        line-height: 13.42px;
+        letter-spacing: 0px;
+    }
+
+    .{{ section.id }}-main-text-button {
+        background: #000;
+        padding: 14.26px;
+        width: 220px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .{{ section.id }}-main-text-button button{
+        color: #fff;
+        font-family: Jost;
+        font-weight: 400;
+        font-size: 16px;
+        line-height: 20.48px;
+        letter-spacing: 0px;
+        text-align: center;
+        text-transform: uppercase;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+    }
+
+    .{{ section.id }}-main-text-button-icon svg path {
+        fill: white;
+    }
+</style>
+
+<div class="{{ section.id }}">
+
+    {% comment %} Top Bar starts here {% endcomment %}
+     <div class="{{ section.id }}-top-container-wrapper">
+         <div class="{{ section.id }}-top-container">
+             {% comment %} Logo {% endcomment %}
+              {% if section.settings.logo != blank %}
+              <div class="{{ section.id }}-logo">
+                 {{ section.settings.logo |  image_url: width: 300 | image_tag }}
+              </div>
+              {% endif %}
+              {% comment %} Heading {% endcomment %}
+               {% if section.settings.heading != blank %}
+                 <div class="{{ section.id }}-heading">
+                     <span>{{ section.settings.heading }}</span>
+                 </div>
+               {% endif %}
+               {% comment %} Button {% endcomment %}
+                {% for block in section.blocks %}
+                     {% case block.type %}
+                         {% when 'button' %}
+                             <a href="{{ block.settings.button_url }}" class="{{ section.id }}-button">
+                                 <button  class="{{ section.id }}-button-text">{{ block.settings.button_text }}</button>
+                                 <div class="{{ section.id }}-button-icon">
+                                     {{ 'custom-button-arrow.svg' | inline_asset_content }}
+                                 </div>
+                             </a>
+                     {% endcase %}
+                 {% endfor %}
+         </div>
+     </div>
+    {% comment %} Top Bar ends here {% endcomment %}
+
+    
+    {% comment %} Main Image Banner starts here {% endcomment %}
+     <div class="{{ section.id }}-main-container-wrapper">
+         <div class="{{ section.id }}-main-container">
+            <div class="{{ section.id }}-main-text-container">
+                <div class="{{ section.id }}-main-text-heading">
+                    <h1>The Gift Guide</h1>
+                </div>
+                <div class="{{ section.id }}-main-text-subheading">
+                    <p>Discover Joy: Your Ultimate Holiday Gift Destination. Explore our curated selection and find the perfect gifts to delight your loved ones this holiday season.</p>
+                </div>
+                <a href="#" class="{{ section.id }}-main-text-button">
+                    <button>Shop Now</button>
+                    <div class="{{ section.id }}-main-text-button-icon">
+                        {{ 'custom-button-arrow.svg' | inline_asset_content }}
+                    </div>
+                </a>
+            </div>
+         </div>
+     </div>
+     {% comment %} Main Image Banner ends here {% endcomment %}
+
+     
+     {% comment %} Bottom Bar Starts here {% endcomment %}
+     <div class="{{ section.id }}-bottom-container">
+        <span>SUSTAINABLE, ETHICALLY MADE CLOTHES IN SIZES XXS TO 6XL</span>
+     </div>
+     {% comment %} Bottom Bar Ends here {% endcomment %}
+
+</div>
+
+{% schema %}
+  {
+    "name": "Custom Image Banner",
+    "settings": [
+        {
+            "type": "image_picker",
+            "id": "logo",
+            "label": "Upload logo"
+        },
+        {
+            "type": "text",
+            "id": "heading",
+            "label": "Heading text",
+            "default": "Find the ideal gift for your loved ones."
+        },
+        {
+            "type": "image_picker",
+            "id": "desktop-bg",
+            "label": "Desktop banner image"
+        }
+    ],
+    "blocks": [
+        {
+            "type": "button",
+            "name": "button",
+            "settings": [
+                {
+                    "type": "text",
+                    "id": "button_text",
+                    "label": "Button text"
+                },
+                {
+                    "type": "url",
+                    "id": "button_url",
+                    "label": "Button URL"
+                }
+            ]
+        }
+    ],
+    "presets": [
+      {
+        "name": "Custom Image Banner"
+      }
+    ]
+  }
+{% endschema %}
