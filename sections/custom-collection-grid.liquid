@@ -29,8 +29,8 @@
     }
 
     .{{ section.id }}-product-item-image img {
-        min-height: 444px;
         object-fit: cover;
+        aspect-ratio: 433/444;
     }
 
     .{{ section.id }}-product-tag {
@@ -114,10 +114,198 @@
         right: 15.23px;
         cursor: pointer;
     }
+
+    /* Variant Selector Styling */
+    .{{ section.id }}-variant-selector {
+        margin-top: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-bottom: 50px;
+    }
+
+    .{{ section.id }}-label {
+        font-family: Jost;
+        font-weight: 300;
+        font-size: 14px;
+        display: block;
+        margin-bottom: 6px;
+        width: 100%;
+    }
+
+    /* Color option - button row in bordered box */
+    .{{ section.id }}-option-color-wrapper {
+        display: flex;
+        overflow: hidden;
+        flex-wrap: wrap;
+    }
+
+    .{{ section.id }}-option-color-wrapper input[type="radio"] {
+        display: none;
+    }
+
+    .{{ section.id }}-option-color-wrapper label {
+        flex: 1;
+        text-align: left;
+        padding: 11px 15px;
+        font-family: Jost;
+        font-weight: 300;
+        font-size: 18px;
+        line-height: 100%;
+        cursor: pointer;
+        border: 1px solid #000;
+        transition: all 0.3s ease;
+        position: relative;
+    }
+
+    .{{ section.id }}-option-color-wrapper label::before {
+        content: "";
+        position: absolute;
+        left: 0px;
+        top: 0;
+        width: 5.8px;
+        height: 100%;
+        background: var(--swatch-color);
+        border-right: 1.5px solid black;
+    }
+
+    .{{ section.id }}-option-color-wrapper input[type="radio"]:checked + label {
+        background: black;
+        font-weight: 400;
+        color: white;
+    }
+
+    /* Dropdown option - custom styled select */
+    /* Custom dropdown */
+    .{{ section.id }}-option-dropdown-wrapper {
+        position: relative;
+    }
+
+    .{{ section.id }}-custom-select {
+        border: 1px solid #000;
+        font-family: Jost;
+        font-weight: 300;
+        font-size: 16px;
+        cursor: pointer;
+    }
+
+    .{{ section.id }}-custom-select-trigger {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        user-select: none;
+    }
+
+    .{{ section.id }}-custom-select-trigger .{{ section.id }}-custom-select-value {
+        padding: 10px;
+        text-align: center;
+        width: 100%;
+        border-right: 1px solid black;
+    }
+
+    .{{ section.id }}-custom-select-trigger svg {
+        transition: transform 0.2s ease;
+        padding-left: 22px;
+        padding-right: 22px;
+        width: max-content;
+    }
+
+    .{{ section.id }}-custom-select.open .{{ section.id }}-custom-select-trigger svg {
+        transform: rotate(180deg);
+    }
+
+    .{{ section.id }}-custom-select-options {
+        display: none;
+        border-top: 1px solid #000;
+    }
+
+    .{{ section.id }}-custom-select.open .{{ section.id }}-custom-select-options {
+        display: block;
+        position: absolute;
+        width: 100%;
+        height: 109px;
+        background: white;
+        overflow: auto;
+        border: 1px solid black;
+        z-index: 2;
+    }
+
+    .{{ section.id }}-custom-select-option {
+        padding: 10px 16px;
+        text-align: center;
+        cursor: pointer;
+        font-family: Jost;
+        font-weight: 300;
+        font-size: 16px;
+        transition: all 0.3s ease;
+        background: transparent;
+    }
+
+    .{{ section.id }}-custom-select-option:hover {
+        background: black;
+        color: white;
+    }
+
+    .{{ section.id }}-custom-select-option.selected {
+        font-weight: 400;
+    }
+
+    .{{ section.id }}-atc-button {
+        background: black;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 12px;
+        gap: 28px;
+        cursor: pointer;
+    }
+
+    .{{ section.id }}-atc-button button {
+        background: transparent;
+        border: 0px;
+        font-family: Jost;
+        font-weight: 400;
+        font-size: 16px;
+        line-height: 20.48px;
+        letter-spacing: 0px;
+        text-align: center;
+        text-transform: uppercase;
+        color: white;
+        cursor: pointer;
+    }
+    
+    .{{ section.id }}-button-icon svg path {
+        fill: white;
+    }
+
+
+    @media(max-width: 989px) {
+        .{{ section.id }}-container {
+            padding: 40px 16.72px 20px 16.72px;
+        }
+
+        .{{ section.id }}-heading h2 {
+            font-size: 24px;
+            text-align: center;
+        }
+
+        .{{ section.id }}-product-grid {
+            grid-template-columns: 1fr 1fr;
+            gap: 4px;
+        }
+
+        .{{ section.id }}-product-item-image img {
+            aspect-ratio: 169/186.42
+            max-height: 186.42px;;
+        }
+
+
+    }
 </style>
 
 <div class="{{ section.id }}">
     <div class="{{ section.id }}-container">
+        {% comment %} Section heading {% endcomment %}
         <div class="{{ section.id }}-heading">
             <h2>Tisso vison in the wild</h2>
         </div>
@@ -126,56 +314,8 @@
             {% for block in section.blocks %}
                 {% case block.type %}
                     {% when 'product' %}
-                        {% assign product = block.settings.product %}
-                        <div class="{{ section.id }}-product-item-container">
-                            <div class="{{ section.id }}-product-item-image">
-                                {{ product.featured_image |  image_url: width: 700 |  image_tag  }}
-                            </div>
-                            <div class="{{ section.id }}-product-tag" style="left: {{ block.settings.position_left }}%; top: {{ block.settings.position_top }}%;">
-                                {{ 'custom-icon-plus.svg' | inline_asset_content }}
-                            </div>
-                        </div>
-
-                            <div class="{{ section.id }}-product-popup">
-                                <div class="{{ section.id }}-product-popup-container">
-
-
-                                    <div class="{{ section.id }}-product-popup-wrapper">
-                                        <div class="{{ section.id }}-product-image">
-                                            {{ product.featured_image |  image_url: width: 800 |  image_tag }}
-                                        </div>
-
-                                        <div class="{{ section.id }}-product-info">
-                                            <div class="{{ section.id }}-product-title">{{ product.title }}</div>
-                                            <div class="{{ section.id }}-product-price">{{ product.price | money }}</div>
-                                            <div class="{{ section.id }}-product-description">{{ product.description }}</div>
-                                        </div>
-
-                                    </div>
-
-                                    <div class="{{ section.id }}-variant-selector">
-                                        {% for option in product.options_with_values %}
-                                            {{ option.name }}
-                                            <select name="id">
-                                                {% for value in option.values %}
-                                                    <option value="{{ value.variant.id }}">{{ value }}</option>
-                                                {% endfor %}
-                                            </select>
-                                        {% endfor %}
-                                    </div>
-
-                                    <div class="{{ section.id }}-atc-button">
-                                    {%  form 'product', product %} 
-                                        <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}" />
-                                        <button type="submit">Add to Cart</button>
-                                    {% endform %}
-                                    </div>
-
-                                    <div class="{{ section.id }}-product-popup-close">
-                                        {{ 'custom-icon-close.svg' | inline_asset_content }}
-                                    </div>
-                                </div>
-                            </div>
+                        {% comment %} Product Grid Item {% endcomment %}
+                        {% render 'custom-product-card', section: section, block: block %}
                 {% endcase %}
             {% endfor %}
         </div>
@@ -183,30 +323,183 @@
 </div>
 
 <script>
-    const popup = document.querySelectorAll('.{{ section.id }}-product-popup');
-    const popupCloseBtn = document.querySelectorAll('.{{ section.id }}-product-popup-close');
-    const productTag = document.querySelectorAll(".{{ section.id }}-product-tag");
+    window.softWinterJacketVariantId = null;
+    {% if all_products['dark-winter-jacket'] != blank %}
+        window.softWinterJacketVariantId = {{ all_products['dark-winter-jacket'].variants.first.id | json }};
+    {% endif %}
 
-    productTag.forEach((tag, index) => {
-        tag.addEventListener("click", () => {
-            popup[index].classList.add('open');
-        })
+    // Close dropdown on outside click
+    document.addEventListener('click', (e) => {
+        if (!e.target.closest('.{{ section.id }}-custom-select')) {
+            document.querySelectorAll('.{{ section.id }}-custom-select').forEach(s => s.classList.remove('open'));
+        }
     });
 
-    popupCloseBtn.forEach((button, index) => {
-      button.addEventListener("click", () => {
-        popup[index].classList.remove('open');
-    })  
-    })
+    // Handle Popups
+    const popups = document.querySelectorAll('.{{ section.id }}-product-popup');
+    const tags = document.querySelectorAll('.{{ section.id }}-product-tag');
+    const closeBtns = document.querySelectorAll('.{{ section.id }}-product-popup-close');
+
+    tags.forEach((tag, index) => {
+        tag.addEventListener('click', () => {
+            if (popups[index]) popups[index].classList.add('open');
+        });
+    });
+
+    closeBtns.forEach((btn, index) => {
+        btn.addEventListener('click', () => {
+            if (popups[index]) popups[index].classList.remove('open');
+        });
+    });
+
+    // Handle Variant Selection and Form Update
+    document.querySelectorAll('.{{ section.id }}-product-item-wrapper').forEach((product) => {
+        
+        // Handle Color Radio Change
+        product.querySelectorAll('input[type="radio"]').forEach((radio) => {
+            radio.addEventListener('change', () => {
+                updateSelectedVariant(product);
+            });
+        });
+
+        // Handle Dropdown Selection
+        product.querySelectorAll('.{{ section.id }}-custom-select').forEach((select) => {
+            const trigger = select.querySelector('.{{ section.id }}-custom-select-trigger');
+            const options = select.querySelectorAll('.{{ section.id }}-custom-select-option');
+            const valueDisplay = select.querySelector('.{{ section.id }}-custom-select-value');
+
+            trigger.addEventListener('click', () => {
+                select.classList.toggle('open');
+            });
+
+            options.forEach((option) => {
+                option.addEventListener('click', () => {
+                    // Update UI display
+                    valueDisplay.textContent = option.dataset.value;
+                    options.forEach(o => o.classList.remove('selected'));
+                    option.classList.add('selected');
+                    select.classList.remove('open');
+
+                    // Update Variant ID
+                    updateSelectedVariant(product);
+                });
+            });
+        });
 
 
+        // Handle Form Submit
+        const form = product.querySelector('form');
+        if (form) {
+            form.addEventListener("submit", (e) => {
+                const isAllSelected = product.dataset.allOptionsSelected === 'true';
+                if (!isAllSelected) {
+                    e.preventDefault();
+                    alert('Please select all of the product options before adding to cart.');
+                    return;
+                }
 
-    document.querySelectorAll('.{{ section.id }}-variant-selector select').forEach((option) => {
-        option.addEventListener("change", () => {
-            const atcButton = option.closest("input[name="id"]");
-            atcButton.value = option.value;
-        })
-    })
+                // Determine if Black and Medium are selected
+                let hasBlack = false;
+                let hasMedium = false;
+
+                const selectedColor = product.querySelector('.{{ section.id }}-option-color-wrapper input[type="radio"]:checked');
+                if (selectedColor && (selectedColor.value === 'Black' || selectedColor.value === 'black')) {
+                    hasBlack = true;
+                }
+
+                product.querySelectorAll('.{{ section.id }}-option-dropdown-wrapper').forEach((dropdown) => {
+                    const selectedDropdownOption = dropdown.querySelector(".{{ section.id }}-custom-select-option.selected");
+                    if (selectedDropdownOption && (selectedDropdownOption.dataset.value === 'Medium' || selectedDropdownOption.dataset.value === 'M')) {
+                        hasMedium = true;
+                    }
+                });
+
+                if (hasBlack && hasMedium && window.softWinterJacketVariantId) {
+                    e.preventDefault(); // Stop native submit to intercept with fetching multiple items
+
+                    const variantInput = form.querySelector("input[name='id']");
+                    const itemsToAdd = [
+                        { id: parseInt(variantInput.value), quantity: 1 },
+                        { id: parseInt(window.softWinterJacketVariantId), quantity: 1 }
+                    ];
+
+                    fetch(window.Shopify.routes.root + 'cart/add.js', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ items: itemsToAdd })
+                    })
+                    .then(response => {
+                        window.location.href = window.Shopify.routes.root + 'cart';
+                    })
+                    .catch(error => {
+                        console.error('Error adding to cart:', error);
+                    });
+                }
+            });
+        }
+        
+        // Initialize variant on load if pre-selected options exist
+        updateSelectedVariant(product);
+    });
+
+    // Update the hidden variant ID input
+    function updateSelectedVariant(productWrapper) {
+        const selectedOptions = [];
+
+        // 1. Get selected color (if any)
+        const selectedColor = productWrapper.querySelector('.{{ section.id }}-option-color-wrapper input[type="radio"]:checked');
+        if (selectedColor) {
+            selectedOptions.push(selectedColor.value);
+        }
+
+        // 2. Get selected dropdown options (if any)
+        productWrapper.querySelectorAll('.{{ section.id }}-option-dropdown-wrapper').forEach((dropdown) => {
+            const selectedDropdownOption = dropdown.querySelector(".{{ section.id }}-custom-select-option.selected");
+            if (selectedDropdownOption) {
+                selectedOptions.push(selectedDropdownOption.dataset.value);
+            }
+        });
+
+        const formInputId = productWrapper.querySelector('input[name="id"]');
+        if (!formInputId) return;
+
+        // Ensure we have variants data
+        const variantData = productWrapper.dataset.variantdata;
+        if (!variantData) {
+            productWrapper.dataset.allOptionsSelected = 'false';
+            formInputId.value = '';
+            return;
+        }
+
+        try {
+            const variants = JSON.parse(variantData);
+            const totalOptionsCount = productWrapper.querySelectorAll('.{{ section.id }}-option-wrapper').length;
+
+            if (selectedOptions.length === totalOptionsCount) {
+                let matchedVariant;
+                if (totalOptionsCount === 0) {
+                    matchedVariant = variants[0];
+                } else {
+                    matchedVariant = variants.find(variant => {
+                        return selectedOptions.every(option => variant.options.includes(option));
+                    });
+                }
+
+                if (matchedVariant) {
+                    formInputId.value = matchedVariant.id;
+                    productWrapper.dataset.allOptionsSelected = 'true';
+                } else {
+                    formInputId.value = '';
+                    productWrapper.dataset.allOptionsSelected = 'false';
+                }
+            } else {
+                formInputId.value = '';
+                productWrapper.dataset.allOptionsSelected = 'false';
+            }
+        } catch (error) {
+            console.error('Error parsing variant data:', error);
+        }
+    }
 </script>
 
 {% schema %}

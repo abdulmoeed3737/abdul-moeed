@@ -1,0 +1,17 @@
+
+
+
+{% assign product = block.settings.product %}
+<div class="{{ section.id }}-product-item-wrapper" data-variantdata="{{ product.variants | json | escape }}">
+    <div class="{{ section.id }}-product-item-container">
+        <div class="{{ section.id }}-product-item-image">
+            {{ product.featured_image |  image_url: width: 700 |  image_tag  }}
+        </div>
+        <div class="{{ section.id }}-product-tag" style="left: {{ block.settings.position_left }}%; top: {{ block.settings.position_top }}%;">
+            {{ 'custom-icon-plus.svg' | inline_asset_content }}
+        </div>
+    </div>
+
+    {% comment %} Product Block Popup {% endcomment %}
+    {% render 'custom-product-card-popup', product: product, section: section, block: block %}
+</div>

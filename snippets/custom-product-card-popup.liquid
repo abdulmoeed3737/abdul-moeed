@@ -1,0 +1,78 @@
+<div class="{{ section.id }}-product-popup">
+    <div class="{{ section.id }}-product-popup-container">
+        <div class="{{ section.id }}-product-popup-wrapper">
+            
+            {% comment %} Product Popup Image {% endcomment %}
+            <div class="{{ section.id }}-product-image">
+                {{ product.featured_image |  image_url: width: 800 |  image_tag }}
+            </div>
+
+            {% comment %} Product Popup Info {% endcomment %}
+            <div class="{{ section.id }}-product-info">
+                <div class="{{ section.id }}-product-title">{{ product.title }}</div>
+                <div class="{{ section.id }}-product-price">{{ product.price | money }}</div>
+                <div class="{{ section.id }}-product-description">{{ product.description }}</div>
+            </div>
+        </div>
+
+
+        {% comment %} Variant Selector Group {% endcomment %}
+        <div class="{{ section.id }}-variant-selector">
+            {% for option in product.options_with_values %}
+
+                {% comment %} Color variant selector {% endcomment %}
+                {% if option.name == 'color' or option.name == 'Color' %}
+                    <div class="{{ section.id }}-option-wrapper {{ section.id }}-option-color-wrapper">
+                        <span class="{{ section.id }}-label" for="{{ option.name }}">{{ option.name }}</span>
+                        {% for value in option.values %}
+                            <input type="radio" value="{{ value }}" name="{{ option.name }}-{{ block.id }}" id="{{ block.id }}-{{ value | handle }}-{{ forloop.index }}">
+                            <label for="{{ block.id }}-{{ value | handle }}-{{ forloop.index }}" style="--swatch-color: {{ value.swatch.color }};">
+                                {{ value }}
+                            </label>
+                        {% endfor %}
+                    </div>
+                {% else %}
+
+                {% comment %} Dropdown Variant Select {% endcomment %}
+                <div class="{{ section.id }}-option-wrapper {{ section.id }}-option-dropdown-wrapper">
+                    <span class="{{ section.id }}-label">{{ option.name }}</span>
+                    <div class="{{ section.id }}-custom-select" data-option="{{ option.name }}">
+                        <div class="{{ section.id }}-custom-select-trigger">
+                            <span class="{{ section.id }}-custom-select-value">Choose Your {{ option.name }}</span>
+                            <svg width="14" height="9" viewBox="0 0 14 9" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M1 1L7 7L13 1" stroke="black" stroke-width="1.5"/>
+                            </svg>
+                        </div>
+                        <div class="{{ section.id }}-custom-select-options">
+                            {% for value in option.values %}
+                                <div class="{{ section.id }}-custom-select-option" data-value="{{ value }}">{{ value }}</div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+
+                {% endif %}
+            {% endfor %}
+        </div>
+
+        {% comment %} Product Form {% endcomment %}
+        <div class="{{ section.id }}-product-form">
+        {%  form 'product', product %} 
+            <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}" />
+
+            {% comment %} Form ATC button {% endcomment %}
+            <div class="{{ section.id }}-atc-button">
+                <button type="submit">Add to Cart</button>
+                <div class="{{ section.id }}-button-icon">
+                    {{ 'custom-button-arrow.svg' | inline_asset_content }}
+                </div>
+            </div>
+        {% endform %}
+        </div>
+
+        {% comment %} Popup Close Button {% endcomment %}
+        <div class="{{ section.id }}-product-popup-close">
+            {{ 'custom-icon-close.svg' | inline_asset_content }}
+        </div>
+    </div>
+</div>

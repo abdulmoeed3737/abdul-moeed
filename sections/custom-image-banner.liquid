@@ -1,11 +1,5 @@
 {% comment %} CSS for this section {% endcomment %}
 <style>
-    #shopify-section-{{ section.id }} {
-    }
-
-    .{{ section.id }} {
-    }
-
     .{{ section.id }}-top-container-wrapper {
         background: #F5F5F5;
     }
@@ -19,10 +13,18 @@
         margin: 0 auto;
     }
 
+    .{{ section.id }}-hamburger-icon, .{{ section.id }}-close-icon {
+        display: none;
+    }
+
     .{{ section.id }}-logo img {
         max-width: 151.4px;
         height: 19px;
         object-fit: contain;
+    }
+
+    .{{ section.id }}-content-container.mobile-only {
+        display: none;
     }
 
     .{{ section.id }}-heading span {
@@ -45,6 +47,7 @@
         align-items: center;
         justify-content: center;
         position: relative;
+        gap: 18px;
     }
 
     .{{ section.id }}-button:after {
@@ -126,7 +129,7 @@
         padding-bottom: 51px;
     }
 
-    .{{ section.id }}-main-text-heading {
+    .{{ section.id }}-main-text-heading h1{
         font-weight: 500;
         font-size: 70px;
         line-height: 100%;
@@ -143,21 +146,6 @@
         color: #000;
     }
 
-    .{{ section.id }}-bottom-container {
-        text-align: center;
-        padding: 10px;
-        background: #F5F5F5;
-    }
-
-    .{{ section.id }}-bottom-container span {
-        color: #000;
-        font-family: Jost;
-        font-weight: 400;
-        font-size: 16px;
-        line-height: 13.42px;
-        letter-spacing: 0px;
-    }
-
     .{{ section.id }}-main-text-button {
         background: #000;
         padding: 14.26px;
@@ -165,6 +153,26 @@
         display: flex;
         align-items: center;
         justify-content: center;
+        gap: 28px;
+        position: relative;
+    }
+
+    .{{ section.id }}-main-text-button:after {
+        width: 100%;
+        height: 100%;
+        content: '';
+        background: #FFF544;
+        width: 100%;
+        max-width: 0;
+        transition: 0.3s ease all;
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: 0;
+    }
+
+    .{{ section.id }}-main-text-button:hover:after {
+        max-width: 100%;
     }
 
     .{{ section.id }}-main-text-button button{
@@ -179,44 +187,259 @@
         background: transparent;
         border: none;
         cursor: pointer;
+        transition: 0.3s ease all;
+        z-index: 1;
+    }
+
+    .{{ section.id }}-main-text-button:hover button {
+        color: black;
+    }
+
+    .{{ section.id }}-main-text-button-icon {
+        z-index: 1;
     }
 
     .{{ section.id }}-main-text-button-icon svg path {
         fill: white;
+        transition: 0.3s ease all;
+    }
+
+    .{{ section.id }}-main-text-button:hover .{{ section.id }}-main-text-button-icon svg path {
+        fill: black;
+    }
+
+    .{{ section.id }}-mobile-banner {
+        display: none;
+    }
+
+
+    .{{ section.id }}-text-bar {
+        text-align: center;
+        padding: 10px;
+        background: #F5F5F5;
+    }
+
+    .{{ section.id }}-text-bar span {
+        color: #000;
+        font-family: Jost;
+        font-weight: 400;
+        font-size: 16px;
+        line-height: 13.42px;
+        letter-spacing: 0px;
+    }
+
+    /* Responsiveness */
+    @media(max-width: 1280px) {
+
+        /* Main Container Responsiveness */
+        .{{ section.id }}-main-text-container {
+            gap: 30px;
+            padding-left: 28px;
+            padding-bottom: 28px;
+        }
+
+        .{{ section.id }}-main-text-heading h1 {
+            font-size: 60px;
+        }
+
+        .{{ section.id }}-main-text-subheading {
+            max-width: 400px;
+            font-size: 18px;
+        }
+    }
+
+    @media(max-width: 1024px) {
+        .{{ section.id }}-main-text-container {
+            gap: 20px;
+        }
+
+        .{{ section.id }}-main-text-heading h1 {
+            font-size: 50px;
+        }
+
+        .{{ section.id }}-main-text-subheading {
+            max-width: 368px;
+            font-size: 16px;
+        }
+    }
+
+    @media(max-width: 989px) {
+        .{{ section.id }}-top-container {
+            position: relative;
+            justify-content: center;
+            padding-top: 23px;
+            padding-bottom: 23px;
+            background: #F7F7F7;
+            box-shadow: 0px 2px 4px 0px #00000026;
+        }
+
+        .{{ section.id }}-icon {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            left: 16px;
+        }
+
+        .{{ section.id }}-top-container-wrapper .{{ section.id }}-hamburger-icon  {
+            display: block;
+            transition: 0.3s ease all;
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .{{ section.id }}-top-container-wrapper .{{ section.id }}-close-icon {
+            display: block;
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.3s ease all;
+        }
+
+        .{{ section.id }}-heading.desktop-only, .{{ section.id }}-button.desktop-only {
+            display: none;
+        }
+
+        .{{ section.id }}-top-container-wrapper.open .{{ section.id }}-hamburger-icon{
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .{{ section.id }}-top-container-wrapper.open .{{ section.id }}-close-icon {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .{{ section.id }}-top-container-wrapper .{{ section.id }}-content-container.mobile-only {
+            display: block;
+            background: #F2F2F2;
+            width: 100%;
+            height: max-content;
+            opacity: 0;
+            visibility: hidden;
+            position: relative;
+            max-height: 0;
+            transition: 0.7s ease-in-out max-height;
+        }
+
+        .{{ section.id }}-content-container-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            padding: 25px 10px;
+        }
+
+        .{{ section.id }}-top-container-wrapper.open .{{ section.id }}-content-container.mobile-only {
+            opacity: 1;
+            visibility: visible;
+            max-height: 400px;   
+        }
+
+        .{{ section.id }}-main-container {
+            background: none;
+            height: 100%;
+            aspect-ratio: 0;
+            position: relative;
+        }
+
+        .{{ section.id }}-main-text-container {
+            align-items: center;
+            margin-top: 49px;
+            margin-bottom: 12px;
+            text-align: center;
+            padding: 0 18px;
+        }
+
+        .{{ section.id }}-mobile-banner {
+            display: block;
+        }
+
+        .{{ section.id }}-mobile-banner img{
+            width: 100%;
+            height: 264px;
+            object-fit: cover;
+        }
+
+        .{{ section.id }}-main-text-button {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+    }
+
+    @media(max-width: 640px) {
+        .{{ section.id }}-heading {
+            font-size: 30px;
+        }
+
+        .{{ section.id }}-text-bar span {
+            font-size: 14px;
+        }
     }
 </style>
 
 <div class="{{ section.id }}">
 
     {% comment %} Top Bar starts here {% endcomment %}
-     <div class="{{ section.id }}-top-container-wrapper">
-         <div class="{{ section.id }}-top-container">
-             {% comment %} Logo {% endcomment %}
-              {% if section.settings.logo != blank %}
-              <div class="{{ section.id }}-logo">
-                 {{ section.settings.logo |  image_url: width: 300 | image_tag }}
-              </div>
-              {% endif %}
-              {% comment %} Heading {% endcomment %}
-               {% if section.settings.heading != blank %}
-                 <div class="{{ section.id }}-heading">
-                     <span>{{ section.settings.heading }}</span>
-                 </div>
-               {% endif %}
-               {% comment %} Button {% endcomment %}
-                {% for block in section.blocks %}
-                     {% case block.type %}
-                         {% when 'button' %}
-                             <a href="{{ block.settings.button_url }}" class="{{ section.id }}-button">
-                                 <button  class="{{ section.id }}-button-text">{{ block.settings.button_text }}</button>
-                                 <div class="{{ section.id }}-button-icon">
-                                     {{ 'custom-button-arrow.svg' | inline_asset_content }}
-                                 </div>
-                             </a>
-                     {% endcase %}
-                 {% endfor %}
-         </div>
-     </div>
+    {% for block in section.blocks %}
+        {% case block.type %}
+            {% when 'announcement-bar' %}
+                <div class="{{ section.id }}-top-container-wrapper">
+                    <div class="{{ section.id }}-top-container">
+
+                        <div class="{{ section.id }}-hamburger-icon {{ section.id }}-icon">
+                            {{ 'custom-icon-hamburger.svg' | inline_asset_content }}
+                        </div>
+                        <div class="{{ section.id }}-close-icon {{ section.id }}-icon">
+                            {{ 'custom-icon-close.svg' | inline_asset_content }}
+                        </div>
+
+                        {% comment %} Logo {% endcomment %}
+                        {% if block.settings.logo != blank %}
+                            <div class="{{ section.id }}-logo">
+                                {{ block.settings.logo |  image_url: width: 300 | image_tag }}
+                            </div>
+                        {% endif %}
+
+                        {% comment %} Heading {% endcomment %}
+                        {% if block.settings.heading != blank %}
+                            <div class="{{ section.id }}-heading desktop-only">
+                                <span>{{ block.settings.heading }}</span>
+                            </div>
+                        {% endif %}
+
+                        {% comment %} Button {% endcomment %}
+                         {% if block.settings.button_text != blank and block.settings.button_url != blank %}
+                            <a href="{{ block.settings.button_url }}" class="{{ section.id }}-button desktop-only">
+                                <button  class="{{ section.id }}-button-text">{{ block.settings.button_text }}</button>
+                                <div class="{{ section.id }}-button-icon">
+                                    {{ 'custom-button-arrow.svg' | inline_asset_content }}
+                                </div>
+                            </a>
+                         {% endif %}
+
+                    </div>
+                    <div class="{{ section.id }}-content-container mobile-only">
+                        <div class="{{ section.id }}-content-container-wrapper">
+                            {% if block.settings.heading != blank %}
+                                <div class="{{ section.id }}-heading">
+                                    <span>{{ block.settings.heading }}</span>
+                                </div>
+                            {% endif %}
+                            {% if block.settings.button_text != blank and block.settings.button_url != blank %}
+                                <a href="{{ block.settings.button_url }}" class="{{ section.id }}-button">
+                                    <button  class="{{ section.id }}-button-text">{{ block.settings.button_text }}</button>
+                                    <div class="{{ section.id }}-button-icon">
+                                        {{ 'custom-button-arrow.svg' | inline_asset_content }}
+                                    </div>
+                                </a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+        {% endcase %}
+    {% endfor %}
     {% comment %} Top Bar ends here {% endcomment %}
 
     
@@ -224,18 +447,32 @@
      <div class="{{ section.id }}-main-container-wrapper">
          <div class="{{ section.id }}-main-container">
             <div class="{{ section.id }}-main-text-container">
-                <div class="{{ section.id }}-main-text-heading">
-                    <h1>The Gift Guide</h1>
-                </div>
-                <div class="{{ section.id }}-main-text-subheading">
-                    <p>Discover Joy: Your Ultimate Holiday Gift Destination. Explore our curated selection and find the perfect gifts to delight your loved ones this holiday season.</p>
-                </div>
-                <a href="#" class="{{ section.id }}-main-text-button">
-                    <button>Shop Now</button>
-                    <div class="{{ section.id }}-main-text-button-icon">
-                        {{ 'custom-button-arrow.svg' | inline_asset_content }}
+
+                {% if section.settings.heading != blank %}
+                    <div class="{{ section.id }}-main-text-heading">
+                        <h1>{{ section.settings.heading }}</h1>
                     </div>
-                </a>
+                {% endif %}
+
+                {% if section.settings.subheading != blank %}
+                    <div class="{{ section.id }}-main-text-subheading">
+                        <p>{{ section.settings.subheading }}</p>
+                    </div>
+                {% endif %}
+
+                {% if section.settings.button_text != blank and section.settings.button_url != blank %}
+                    <a href="{{ section.settings.button_url }}" class="{{ section.id }}-main-text-button">
+                        <button>{{ section.settings.button_text }}</button>
+                        <div class="{{ section.id }}-main-text-button-icon">
+                            {{ 'custom-button-arrow.svg' | inline_asset_content }}
+                        </div>
+                    </a>
+                {% endif %}
+
+            </div>
+
+            <div class="{{ section.id }}-mobile-banner">
+                {{ section.settings.mobile-bg |  image_url: width: 2000 |  image_tag }}
             </div>
          </div>
      </div>
@@ -243,12 +480,33 @@
 
      
      {% comment %} Bottom Bar Starts here {% endcomment %}
-     <div class="{{ section.id }}-bottom-container">
-        <span>SUSTAINABLE, ETHICALLY MADE CLOTHES IN SIZES XXS TO 6XL</span>
-     </div>
+      {% for block in section.blocks %}
+        {% case block.type %}
+            {% when 'text-bar' %}
+                {% if block.settings.text != blank %}
+                    <div class="{{ section.id }}-text-bar">
+                        <span>{{ block.settings.text }}</span>
+                    </div>
+                {% endif %}
+        {% endcase %}
+      {% endfor %}
      {% comment %} Bottom Bar Ends here {% endcomment %}
 
 </div>
+
+<script>
+    const hamburgerIcon = document.querySelector('.{{ section.id }}-hamburger-icon');
+    const closeIcon = document.querySelector('.{{ section.id }}-close-icon');
+    const mainContainer = document.querySelector('.{{ section.id }}-top-container-wrapper');
+
+    hamburgerIcon.addEventListener("click", () => {
+        mainContainer.classList.add('open');
+    });
+
+    closeIcon.addEventListener("click", () => {
+        mainContainer.classList.remove('open');
+    })
+</script>
 
 {% schema %}
   {
@@ -256,26 +514,64 @@
     "settings": [
         {
             "type": "image_picker",
-            "id": "logo",
-            "label": "Upload logo"
+            "id": "desktop-bg",
+            "label": "Desktop banner image"
+        },
+        {
+            "type": "image_picker",
+            "id": "mobile-bg",
+            "label": "Mobile banner image"
         },
         {
             "type": "text",
             "id": "heading",
-            "label": "Heading text",
-            "default": "Find the ideal gift for your loved ones."
+            "label": "Banner heading"
         },
         {
-            "type": "image_picker",
-            "id": "desktop-bg",
-            "label": "Desktop banner image"
+            "type": "text",
+            "id": "subheading",
+            "label": "Banner Subheading"
+        },
+        {
+            "type": "text",
+            "id": "button_text",
+            "label": "Button text"
+        },
+        {
+            "type": "url",
+            "id": "button_url",
+            "label": "Button URL"
         }
     ],
     "blocks": [
         {
-            "type": "button",
-            "name": "button",
+            "type": "text-bar",
+            "name": "Text Bar",
+            "limit": 1,
             "settings": [
+                {
+                    "type": "text",
+                    "id": "text",
+                    "label": "Text bar text"
+                }
+            ]
+        },
+        {
+            "type": "announcement-bar",
+            "name": "Announcement Bar",
+            "limit": 1,
+            "settings": [
+                {
+                    "type": "image_picker",
+                    "id": "logo",
+                    "label": "Upload logo"
+                },
+                {
+                    "type": "text",
+                    "id": "heading",
+                    "label": "Heading text",
+                    "default": "Find the ideal gift for your loved ones."
+                },
                 {
                     "type": "text",
                     "id": "button_text",
